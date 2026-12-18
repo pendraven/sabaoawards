@@ -30,8 +30,7 @@ body{position:relative;overflow-x:hidden;min-height:100vh}
   mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
 }
 
-/* HERO */
-header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direction:column;
+header.hero{position:relative;z-index:1;min-height:70vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem 2rem}
 .hero-inner{max-width:900px}
 .eyebrow{text-transform:uppercase;letter-spacing:.35em;font-size:.75rem;color:var(--gold);
@@ -62,8 +61,7 @@ header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direct
   filter:drop-shadow(0 0 40px rgba(245,196,81,.5));animation:float 4s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
 
-/* WIZARD (UMA CATEGORIA POR VEZ) */
-.vote-area{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:3rem 1.5rem 4rem}
+.vote-area{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem}
 .wizard-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;
   font-size:.85rem;color:var(--muted);margin-bottom:.8rem;flex-wrap:wrap}
 .wizard-step{font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
@@ -87,7 +85,6 @@ header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direct
   letter-spacing:.05em;margin-bottom:1.2rem;text-transform:uppercase;line-height:1.15}
 .cat-sub{color:var(--muted);font-size:.95rem;margin:-.6rem 0 1.4rem}
 
-/* SUBGRUPOS (OLD / NEW / NPC) */
 .subgroups{display:grid;gap:1.3rem;margin-bottom:1rem}
 .subgroup{border:1px solid var(--line);border-radius:14px;padding:1rem;background:rgba(255,255,255,.02)}
 .subgroup-title{font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.22em;color:var(--gold);
@@ -106,22 +103,17 @@ header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direct
 .candidate.selected .dot{border-color:var(--gold);background:var(--gold);
   box-shadow:inset 0 0 0 2px #0a0a0f}
 
-/* NAVEGAÇÃO DO WIZARD */
 .wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
-.wizard-nav .spacer{flex:1}
-.wizard-hint{color:var(--muted);font-size:.8rem;text-align:center}
+.wizard-hint{color:var(--muted);font-size:.8rem;text-align:center;flex:1}
 
-/* PONTO DE VITÓRIA / FIM */
 .finish-card{text-align:center;padding:3rem 2rem}
 .finish-card h2{font-family:"Cinzel",serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--gold);margin-bottom:1rem}
 .finish-card p{color:var(--muted);max-width:480px;margin:0 auto 1.5rem}
 .finish-icon{font-size:5rem;margin-bottom:1rem;filter:drop-shadow(0 0 30px rgba(245,196,81,.6))}
 
-/* FOOTER */
 .footer{text-align:center;padding:2.5rem 1.5rem;color:var(--muted);font-size:.85rem;
   border-top:1px solid var(--line);position:relative;z-index:1}
 
-/* MODAL ADMIN ESCONDIDO */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;z-index:1000;padding:1.5rem}
 .modal.open{display:flex}
@@ -202,7 +194,6 @@ header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direct
   <p>THE SABÃO AWARDS · votação aberta</p>
 </footer>
 
-<!-- MODAL ADMIN -->
 <div id="adminModal" class="modal" role="dialog" aria-modal="true">
   <div class="modal-card">
     <button class="modal-close" id="closeAdmin">✕</button>
@@ -226,469 +217,393 @@ header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direct
 <div id="toast" class="toast"></div>
 
 <script>
-/* ================= DADOS ================= */
-const PERSONAGEM_GROUPS = [
-  { key:"old", label:"Categoria Old", candidates:[
-    "Dino","Yuri Kalashinikov","Jonhy","Carinha da Planta (esquecemos o nome)"
-  ]},
-  { key:"new", label:"Categoria New", candidates:[
-    "Trambiqueiro","Francês","Velho","Valdomiro"
-  ]},
-  { key:"npc", label:"Categoria NPC", candidates:[
-    "César (RPG do Dino)","Gael (RPG do Dino)","Insexto (Hexatombe)",
-    "Greta (Hexatombe)","Ana (Apresto)","Arthur Valensça (Apresto)"
-  ]}
-];
+document.addEventListener("DOMContentLoaded", () => {
+  const PERSONAGEM_GROUPS = [
+    { key:"old", label:"Categoria Old", candidates:[
+      "Dino","Yuri Kalashinikov","Jonhy","Carinha da Planta (esquecemos o nome)"
+    ]},
+    { key:"new", label:"Categoria New", candidates:[
+      "Trambiqueiro","Francês","Velho","Valdomiro"
+    ]},
+    { key:"npc", label:"Categoria NPC", candidates:[
+      "César (RPG do Dino)","Gael (RPG do Dino)","Insexto (Hexatombe)",
+      "Greta (Hexatombe)","Ana (Apresto)","Arthur Valensça (Apresto)"
+    ]}
+  ];
 
-const CATEGORIES = [
-  { id:"melhor-smp", name:"Melhor SMP", candidates:["Kryptós SMP","Somake SMP","Realitas","Sonaria"] },
-  { id:"melhor-projeto", name:"Melhor Projeto", candidates:["Projeto L.U.T.U.M","Realitas","Draven Silêncio"] },
-  { id:"melhor-rpg", name:"Melhor RPG", candidates:["Hexatombe","Toques Pt.2","Apresto","RPG do Dino","A Última Viagem","Aurora Escarlate (RPG do Clollbit)"] },
-  { id:"melhor-valorant", name:"Melhor Jogador de Valorant", candidates:["Pedropiccoli","Tikas","Dino","Games"] },
-  { id:"melhor-personagem", name:"Melhor Personagem", groups:PERSONAGEM_GROUPS },
-  { id:"melhor-meme", name:"Melhor Meme", candidates:["Lá Esmeralda","A B Ta Liberada","Flahcismo","Nada Fiote","Papaleta","Tripaloski","Insexto"] },
-  { id:"melhor-adicao", name:"Melhor Adição ao Sabão", candidates:["Flah","Rugalzord","Russi","Raziel"] },
-  { id:"mais-faltou", name:"Pessoa que Mais Faltou Sessões", candidates:["Gal","Lua"] },
-  { id:"melhor-mestre", name:"Melhor Mestre", candidates:["Dino","Draven","Pedro Piccoli"] },
-  { id:"maior-cavaleiro", name:"Maior Cavaleiro do Apocalipse", candidates:["Clollbit","Soh","Lua"] },
-  { id:"mais-adiada", name:"Coisa que Mais Foi Adiada", candidates:["Hexatombe","RPG do Dino","Apresto"] },
-  { id:"ideia-mais-foda", name:"Ideia Mais Foda", candidates:["Projeto L.U.T.U.M","Realitas"] },
-  { id:"jogo-mais-jogado", name:"Jogo Mais Jogado", candidates:["Minecraft","Valorant","Larps Momentâneos (ex. Repo e Peak)"] },
-  { id:"melhor-video", name:"Melhor Vídeo Raziel", candidates:["Vazio do Minecraft","Tenébris","Cicada","Backrooms","Lobotomy","Omori","Limbus","W.D Gaster","Hora de Aventura"] },
-  { id:"melhor-interpretacao", name:"Melhor Interpretação", candidates:["Draven","Dino","Piccoli","Raziel","Games","Gal (Francisco only)"] }
-];
+  const CATEGORIES = [
+    { id:"melhor-smp", name:"Melhor SMP", candidates:["Kryptós SMP","Somake SMP","Realitas","Sonaria"] },
+    { id:"melhor-projeto", name:"Melhor Projeto", candidates:["Projeto L.U.T.U.M","Realitas","Draven Silêncio"] },
+    { id:"melhor-rpg", name:"Melhor RPG", candidates:["Hexatombe","Toques Pt.2","Apresto","RPG do Dino","A Última Viagem","Aurora Escarlate (RPG do Clollbit)"] },
+    { id:"melhor-valorant", name:"Melhor Jogador de Valorant", candidates:["Pedropiccoli","Tikas","Dino","Games"] },
+    { id:"melhor-personagem", name:"Melhor Personagem", groups:PERSONAGEM_GROUPS },
+    { id:"melhor-meme", name:"Melhor Meme", candidates:["Lá Esmeralda","A B Ta Liberada","Flahcismo","Nada Fiote","Papaleta","Tripaloski","Insexto"] },
+    { id:"melhor-adicao", name:"Melhor Adição ao Sabão", candidates:["Flah","Rugalzord","Russi","Raziel"] },
+    { id:"mais-faltou", name:"Pessoa que Mais Faltou Sessões", candidates:["Gal","Lua"] },
+    { id:"melhor-mestre", name:"Melhor Mestre", candidates:["Dino","Draven","Pedro Piccoli"] },
+    { id:"maior-cavaleiro", name:"Maior Cavaleiro do Apocalipse", candidates:["Clollbit","Soh","Lua"] },
+    { id:"mais-adiada", name:"Coisa que Mais Foi Adiada", candidates:["Hexatombe","RPG do Dino","Apresto"] },
+    { id:"ideia-mais-foda", name:"Ideia Mais Foda", candidates:["Projeto L.U.T.U.M","Realitas"] },
+    { id:"jogo-mais-jogado", name:"Jogo Mais Jogado", candidates:["Minecraft","Valorant","Larps Momentâneos (ex. Repo e Peak)"] },
+    { id:"melhor-video", name:"Melhor Vídeo Raziel", candidates:["Vazio do Minecraft","Tenébris","Cicada","Backrooms","Lobotomy","Omori","Limbus","W.D Gaster","Hora de Aventura"] },
+    { id:"melhor-interpretacao", name:"Melhor Interpretação", candidates:["Draven","Dino","Piccoli","Raziel","Games","Gal (Francisco only)"] }
+  ];
 
-const MAIN_EVENT = {
-  id:"maior-acontecimento",
-  name:"Maior Acontecimento do Sabão",
-  candidates:["Expulsão do Clollbit","Guerra Draven e Pedro","Briga Pedro e Soh"],
-  isMain:true
-};
+  const MAIN_EVENT = {
+    id:"maior-acontecimento",
+    name:"Maior Acontecimento do Sabão",
+    candidates:["Expulsão do Clollbit","Guerra Draven e Pedro","Briga Pedro e Soh"],
+    isMain:true
+  };
 
-const STEPS = [...CATEGORIES, MAIN_EVENT];
+  const STEPS = [...CATEGORIES, MAIN_EVENT];
+  const VKEY="sabao_voter_id", LKEY="sabao_local_votes";
 
-/* Lista plana de todos os candidatos (para contagem no admin) */
-function allCandidatesOf(cat){
-  if(cat.groups) return cat.groups.flatMap(g=>g.candidates);
-  return cat.candidates;
-}
-
-/* ================= LOCAL STORAGE ================= */
-const VKEY="sabao_voter_id", LKEY="sabao_local_votes";
-function getVoterId(){
-  let id=localStorage.getItem(VKEY);
-  if(!id){ id="v_"+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem(VKEY,id); }
-  return id;
-}
-function getLocalVotes(){
-  try{ return JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch{ return {}; }
-}
-function setLocalVote(catId,cand){
-  const v=getLocalVotes(); v[catId]=cand; localStorage.setItem(LKEY,JSON.stringify(v));
-}
-
-/* Para melhor personagem, o voto é salvo por subgrupo:
-   localVotes["melhor-personagem::old"] = "Dino" etc.
-   E também guardamos localVotes["melhor-personagem"] = true quando os 3 estão votados? 
-   Não: para o progresso, consideramos votado se TODOS os subgrupos estiverem votados. */
-function isStepDone(stepId){
-  const v=getLocalVotes();
-  const step=STEPS.find(s=>s.id===stepId);
-  if(!step) return false;
-  if(step.groups){
-    return step.groups.every(g => v[stepId+"::"+g.key]);
+  function getVoterId(){
+    let id=localStorage.getItem(VKEY);
+    if(!id){ id="v_"+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem(VKEY,id); }
+    return id;
   }
-  return !!v[stepId];
-}
+  function getLocalVotes(){
+    try{ return JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch{ return {}; }
+  }
+  function setLocalVote(catId,cand){
+    const v=getLocalVotes(); v[catId]=cand; localStorage.setItem(LKEY,JSON.stringify(v));
+  }
 
-/* ================= API ================= */
-const API = {
-  async sendVote(category,candidate){
-    const voterId=getVoterId();
-    setLocalVote(category,candidate);
-    try{
-      await fetch("/api/votes",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({voterId,category,candidate})
+  function isStepDone(stepId){
+    const v=getLocalVotes();
+    const step=STEPS.find(s=>s.id===stepId);
+    if(!step) return false;
+    if(step.groups){
+      return step.groups.every(g => v[stepId+"::"+g.key]);
+    }
+    return !!v[stepId];
+  }
+
+  const API = {
+    async sendVote(category,candidate){
+      const voterId=getVoterId();
+      setLocalVote(category,candidate);
+      try{
+        await fetch("/api/votes",{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({voterId,category,candidate})
+        });
+      }catch(e){}
+    },
+    async getVotes(pass){
+      let serverVotes={};
+      try{
+        const res=await fetch("/api/votes?pass="+encodeURIComponent(pass));
+        if(res.status===401) throw new Error("unauthorized");
+        if(res.ok){ const data=await res.json(); serverVotes=data.votes||{}; }
+      }catch(e){
+        if(e.message==="unauthorized") throw e;
+      }
+      const local=getLocalVotes();
+      if(Object.keys(local).length>0){
+        const vid=getVoterId();
+        serverVotes[vid]={...(serverVotes[vid]||{}),...local};
+      }
+      return serverVotes;
+    },
+    async resetVotes(pass){
+      const res=await fetch("/api/votes?pass="+encodeURIComponent(pass),{method:"DELETE"});
+      if(!res.ok) throw new Error("fail");
+      localStorage.removeItem(LKEY);
+      localStorage.removeItem(VKEY);
+    }
+  };
+
+  let currentIndex = 0;
+  const stage = document.getElementById("stage");
+  const stepLabel = document.getElementById("stepLabel");
+  const progressText = document.getElementById("progressText");
+  const progressFill = document.getElementById("progressFill");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const hint = document.getElementById("hint");
+  const wizardNav = document.getElementById("wizardNav");
+
+  function renderStep(){
+    const step = STEPS[currentIndex];
+    const isLast = currentIndex === STEPS.length - 1;
+
+    stepLabel.textContent = `Categoria ${currentIndex+1} de ${STEPS.length}`;
+    updateProgress();
+
+    stage.innerHTML = "";
+    const slide = document.createElement("div");
+    slide.className = "slide";
+
+    const card = document.createElement("div");
+    card.className = "cat-card" + (step.isMain ? " main-event" : "");
+
+    if(step.isMain){
+      card.innerHTML = `
+        <p class="cat-eyebrow">Votação principal</p>
+        <h2 class="cat-title">${step.name}</h2>
+        <p class="cat-sub">O momento que marcou a história do Sabão.</p>
+      `;
+    } else {
+      card.innerHTML = `<h2 class="cat-title">${step.name}</h2>`;
+    }
+
+    const local = getLocalVotes();
+
+    if(step.groups){
+      const groupsWrap = document.createElement("div");
+      groupsWrap.className = "subgroups";
+
+      step.groups.forEach(group=>{
+        const g = document.createElement("div");
+        g.className = "subgroup";
+        g.innerHTML = `<div class="subgroup-title">${group.label}</div>`;
+        const list = document.createElement("div");
+        list.className = "candidates";
+
+        const savedKey = step.id+"::"+group.key;
+        const saved = local[savedKey];
+
+        group.candidates.forEach(cand=>{
+          const label = document.createElement("label");
+          label.className = "candidate" + (saved===cand ? " selected" : "");
+          label.innerHTML = `<span class="dot"></span><span>${cand}</span>`;
+          label.addEventListener("click", ()=>{
+            selectCandidateGroup(step, group, cand, list, label);
+          });
+          list.appendChild(label);
+        });
+
+        g.appendChild(list);
+        groupsWrap.appendChild(g);
       });
-    }catch(e){}
-  },
-  async getVotes(pass){
-    let serverVotes={};
-    try{
-      const res=await fetch("/api/votes?pass="+encodeURIComponent(pass));
-      if(res.status===401) throw new Error("unauthorized");
-      if(res.ok){ const data=await res.json(); serverVotes=data.votes||{}; }
-    }catch(e){
-      if(e.message==="unauthorized") throw e;
-    }
-    const local=getLocalVotes();
-    if(Object.keys(local).length>0){
-      const vid=getVoterId();
-      serverVotes[vid]={...(serverVotes[vid]||{}),...local};
-    }
-    return serverVotes;
-  },
-  async resetVotes(pass){
-    const res=await fetch("/api/votes?pass="+encodeURIComponent(pass),{method:"DELETE"});
-    if(!res.ok) throw new Error("fail");
-    localStorage.removeItem(LKEY);
-    localStorage.removeItem(VKEY);
-  }
-};
 
-/* ================= WIZARD ================= */
-let currentIndex = 0;
-const stage = document.getElementById("stage");
-const stepLabel = document.getElementById("stepLabel");
-const progressText = document.getElementById("progressText");
-const progressFill = document.getElementById("progressFill");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const hint = document.getElementById("hint");
-const wizardNav = document.getElementById("wizardNav");
-
-function renderStep(){
-  const step = STEPS[currentIndex];
-  const isLast = currentIndex === STEPS.length - 1;
-
-  stepLabel.textContent = `Categoria ${currentIndex+1} de ${STEPS.length}`;
-  updateProgress();
-
-  stage.innerHTML = "";
-  const slide = document.createElement("div");
-  slide.className = "slide";
-
-  const card = document.createElement("div");
-  card.className = "cat-card" + (step.isMain ? " main-event" : "");
-
-  if(step.isMain){
-    card.innerHTML = `
-      <p class="cat-eyebrow">Votação principal</p>
-      <h2 class="cat-title">${step.name}</h2>
-      <p class="cat-sub">O momento que marcou a história do Sabão.</p>
-    `;
-  } else {
-    card.innerHTML = `
-      <h2 class="cat-title">${step.name}</h2>
-    `;
-  }
-
-  const local = getLocalVotes();
-
-  if(step.groups){
-    const groupsWrap = document.createElement("div");
-    groupsWrap.className = "subgroups";
-
-    step.groups.forEach(group=>{
-      const g = document.createElement("div");
-      g.className = "subgroup";
-      g.innerHTML = `<div class="subgroup-title">${group.label}</div>`;
+      card.appendChild(groupsWrap);
+    } else {
       const list = document.createElement("div");
       list.className = "candidates";
 
-      const savedKey = step.id+"::"+group.key;
-      const saved = local[savedKey];
-
-      group.candidates.forEach(cand=>{
+      step.candidates.forEach(cand=>{
         const label = document.createElement("label");
-        label.className = "candidate" + (saved===cand ? " selected" : "");
+        label.className = "candidate" + (local[step.id]===cand ? " selected" : "");
         label.innerHTML = `<span class="dot"></span><span>${cand}</span>`;
         label.addEventListener("click", ()=>{
-          selectCandidateGroup(step, group, cand, list, label);
+          selectCandidate(step, cand, list, label);
         });
         list.appendChild(label);
       });
 
-      g.appendChild(list);
-      groupsWrap.appendChild(g);
-    });
-
-    card.appendChild(groupsWrap);
-  } else {
-    const list = document.createElement("div");
-    list.className = "candidates";
-
-    step.candidates.forEach(cand=>{
-      const label = document.createElement("label");
-      label.className = "candidate" + (local[step.id]===cand ? " selected" : "");
-      label.innerHTML = `<span class="dot"></span><span>${cand}</span>`;
-      label.addEventListener("click", ()=>{
-        selectCandidate(step, cand, list, label);
-      });
-      list.appendChild(label);
-    });
-
-    card.appendChild(list);
-  }
-
-  slide.appendChild(card);
-  stage.appendChild(slide);
-
-  // Botões
-  prevBtn.disabled = currentIndex === 0;
-  if(isLast){
-    nextBtn.textContent = "Finalizar 🏆";
-  } else {
-    nextBtn.textContent = "Próxima →";
-  }
-
-  updateHint();
-}
-
-function selectCandidate(step, cand, listEl, labelEl){
-  Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
-  labelEl.classList.add("selected");
-  API.sendVote(step.id, cand);
-  showToast(`Voto em "${step.name}" registrado`);
-  updateProgress();
-  updateHint();
-}
-
-function selectCandidateGroup(step, group, cand, listEl, labelEl){
-  Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
-  labelEl.classList.add("selected");
-  const key = step.id+"::"+group.key;
-  API.sendVote(key, cand);
-  showToast(`${group.label}: voto registrado`);
-  updateProgress();
-  updateHint();
-}
-
-function updateProgress(){
-  const done = STEPS.filter(s => isStepDone(s.id)).length;
-  progressText.textContent = `${done} de ${STEPS.length} votadas`;
-  const pct = (done / STEPS.length) * 100;
-  progressFill.style.width = pct + "%";
-}
-
-function updateHint(){
-  const step = STEPS[currentIndex];
-  if(step.groups){
-    const local = getLocalVotes();
-    const missing = step.groups.filter(g => !local[step.id+"::"+g.key]).map(g=>g.label);
-    if(missing.length){
-      hint.textContent = "Escolha 1 em: " + missing.join(", ");
-    } else {
-      hint.textContent = "Tudo votado nessa categoria!";
+      card.appendChild(list);
     }
-  } else {
+
+    slide.appendChild(card);
+    stage.appendChild(slide);
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.textContent = isLast ? "Finalizar 🏆" : "Próxima →";
+    updateHint();
+  }
+
+  function selectCandidate(step, cand, listEl, labelEl){
+    Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
+    labelEl.classList.add("selected");
+    API.sendVote(step.id, cand);
+    showToast(`Voto em "${step.name}" registrado`);
+    updateProgress();
+    updateHint();
+  }
+
+  function selectCandidateGroup(step, group, cand, listEl, labelEl){
+    Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
+    labelEl.classList.add("selected");
+    const key = step.id+"::"+group.key;
+    API.sendVote(key, cand);
+    showToast(`${group.label}: voto registrado`);
+    updateProgress();
+    updateHint();
+  }
+
+  function updateProgress(){
+    const done = STEPS.filter(s => isStepDone(s.id)).length;
+    progressText.textContent = `${done} de ${STEPS.length} votadas`;
+    progressFill.style.width = ((done / STEPS.length) * 100) + "%";
+  }
+
+  function updateHint(){
+    const step = STEPS[currentIndex];
     const local = getLocalVotes();
-    hint.textContent = local[step.id] ? "Voto registrado! Pode avançar." : "Selecione uma opção para avançar";
-  }
-}
-
-/* ================= NAVEGAÇÃO ================= */
-prevBtn.addEventListener("click", ()=>{
-  if(currentIndex > 0){ currentIndex--; renderStep(); }
-});
-
-nextBtn.addEventListener("click", ()=>{
-  const step = STEPS[currentIndex];
-  if(step.groups){
-    const local = getLocalVotes();
-    const allDone = step.groups.every(g => local[step.id+"::"+g.key]);
-    if(!allDone){
-      showToast("Escolha 1 em cada grupo (Old, New e NPC)");
-      return;
-    }
-  } else {
-    const local = getLocalVotes();
-    if(!local[step.id]){
-      showToast("Selecione uma opção antes de avançar");
-      return;
-    }
-  }
-
-  if(currentIndex === STEPS.length - 1){
-    showFinish();
-  } else {
-    currentIndex++;
-    renderStep();
-    window.scrollTo({top: document.getElementById("votar").offsetTop - 20, behavior:"smooth"});
-  }
-});
-
-function showFinish(){
-  wizardNav.style.display = "none";
-  stepLabel.textContent = "Votação concluída";
-  progressFill.style.width = "100%";
-  stage.innerHTML = `
-    <div class="cat-card finish-card">
-      <div class="finish-icon">🏆</div>
-      <h2>Valeu por votar!</h2>
-      <p>Seus votos foram registrados no THE SABÃO AWARDS. Agora é só esperar a premiação.</p>
-      <button class="btn btn-ghost" id="reviewBtn">Revisar votos</button>
-    </div>
-  `;
-  document.getElementById("reviewBtn").addEventListener("click", ()=>{
-    wizardNav.style.display = "flex";
-    currentIndex = 0;
-    renderStep();
-  });
-}
-
-/* ================= TOAST ================= */
-let toastTimer;
-function showToast(msg){
-  const el=document.getElementById("toast");
-  el.textContent=msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove("show"),1800);
-}
-
-/* ================= ADMIN ESCONDIDO ================= */
-let adminPass=null;
-const adminModal=document.getElementById("adminModal");
-const adminLogin=document.getElementById("adminLogin");
-const adminPanel=document.getElementById("adminPanel");
-const adminError=document.getElementById("adminError");
-const resultsEl=document.getElementById("results");
-
-function openAdmin(){
-  adminModal.classList.add("open");
-  adminError.style.display="none";
-  if(adminPass){ loadResults(); }
-  else{ adminLogin.style.display="block"; adminPanel.style.display="none"; }
-}
-function closeAdmin(){ adminModal.classList.remove("open"); }
-
-if(location.hash==="#admin"){ setTimeout(openAdmin,300); }
-window.addEventListener("hashchange",()=>{ if(location.hash==="#admin") openAdmin(); });
-
-let clicks=0, clickTimer;
-document.getElementById("secretTrophy").addEventListener("click",()=>{
-  clicks++;
-  clearTimeout(clickTimer);
-  clickTimer=setTimeout(()=>clicks=0,600);
-  if(clicks>=3){ clicks=0; openAdmin(); }
-});
-document.addEventListener("keydown",e=>{
-  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){ e.preventDefault(); openAdmin(); }
-});
-
-document.getElementById("closeAdmin").addEventListener("click",closeAdmin);
-adminModal.addEventListener("click",e=>{ if(e.target===adminModal) closeAdmin(); });
-
-document.getElementById("adminEnter").addEventListener("click",async()=>{
-  const pass=document.getElementById("adminPass").value;
-  try{
-    await API.getVotes(pass);
-    adminPass=pass;
-    adminLogin.style.display="none";
-    adminPanel.style.display="block";
-    loadResults();
-  }catch(e){ adminError.style.display="block"; }
-});
-
-document.getElementById("refreshResults").addEventListener("click",loadResults);
-document.getElementById("resetVotes").addEventListener("click",async()=>{
-  if(!confirm("Zerar TODOS os votos? Essa ação não pode ser desfeita.")) return;
-  try{
-    await API.resetVotes(adminPass);
-    showToast("Votação zerada");
-    loadResults();
-    renderStep();
-  }catch(e){ showToast("Erro ao zerar"); }
-});
-
-async function loadResults(){
-  resultsEl.innerHTML='<p class="muted">Carregando...</p>';
-  try{
-    const votes=await API.getVotes(adminPass);
-    const counts=computeCounts(votes);
-    renderResults(counts);
-  }catch(e){
-    resultsEl.innerHTML='<p class="error">Erro ao carregar resultados.</p>';
-  }
-}
-
-function computeCounts(votes){
-  const counts={};
-  STEPS.forEach(step=>{
     if(step.groups){
-      step.groups.forEach(g=>{
-        const key = step.id+"::"+g.key;
-        counts[key]={};
-        g.candidates.forEach(c=>counts[key][c]=0);
-      });
+      const missing = step.groups.filter(g => !local[step.id+"::"+g.key]).map(g=>g.label);
+      hint.textContent = missing.length ? "Escolha 1 em: " + missing.join(", ") : "Tudo votado nessa categoria!";
     } else {
-      counts[step.id]={};
-      step.candidates.forEach(c=>counts[step.id][c]=0);
+      hint.textContent = local[step.id] ? "Voto registrado! Pode avançar." : "Selecione uma opção para avançar";
+    }
+  }
+
+  prevBtn.addEventListener("click", ()=>{
+    if(currentIndex > 0){ currentIndex--; renderStep(); }
+  });
+
+  nextBtn.addEventListener("click", ()=>{
+    const step = STEPS[currentIndex];
+    const local = getLocalVotes();
+
+    if(step.groups){
+      const allDone = step.groups.every(g => local[step.id+"::"+g.key]);
+      if(!allDone){ showToast("Escolha 1 em cada grupo (Old, New e NPC)"); return; }
+    } else {
+      if(!local[step.id]){ showToast("Selecione uma opção antes de avançar"); return; }
+    }
+
+    if(currentIndex === STEPS.length - 1){
+      showFinish();
+    } else {
+      currentIndex++;
+      renderStep();
+      document.getElementById("votar").scrollIntoView({behavior:"smooth"});
     }
   });
 
-  Object.values(votes).forEach(voter=>{
-    Object.entries(voter).forEach(([key,cand])=>{
-      if(counts[key] && cand in counts[key]) counts[key][cand]++;
+  function showFinish(){
+    wizardNav.style.display = "none";
+    stepLabel.textContent = "Votação concluída";
+    progressFill.style.width = "100%";
+    stage.innerHTML = `
+      <div class="cat-card finish-card">
+        <div class="finish-icon">🏆</div>
+        <h2>Valeu por votar!</h2>
+        <p>Seus votos foram registrados no THE SABÃO AWARDS. Agora é só esperar a premiação.</p>
+        <button class="btn btn-ghost" id="reviewBtn">Revisar votos</button>
+      </div>
+    `;
+    document.getElementById("reviewBtn").addEventListener("click", ()=>{
+      wizardNav.style.display = "flex";
+      currentIndex = 0;
+      renderStep();
     });
+  }
+
+  let toastTimer;
+  function showToast(msg){
+    const el=document.getElementById("toast");
+    el.textContent=msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove("show"),1800);
+  }
+
+  let adminPass=null;
+  const adminModal=document.getElementById("adminModal");
+  const adminLogin=document.getElementById("adminLogin");
+  const adminPanel=document.getElementById("adminPanel");
+  const adminError=document.getElementById("adminError");
+  const resultsEl=document.getElementById("results");
+
+  function openAdmin(){
+    adminModal.classList.add("open");
+    adminError.style.display="none";
+    if(adminPass){ loadResults(); }
+    else{ adminLogin.style.display="block"; adminPanel.style.display="none"; }
+  }
+  function closeAdmin(){ adminModal.classList.remove("open"); }
+
+  if(location.hash==="#admin"){ setTimeout(openAdmin,300); }
+  window.addEventListener("hashchange",()=>{ if(location.hash==="#admin") openAdmin(); });
+
+  let clicks=0, clickTimer;
+  document.getElementById("secretTrophy").addEventListener("click",()=>{
+    clicks++;
+    clearTimeout(clickTimer);
+    clickTimer=setTimeout(()=>clicks=0,600);
+    if(clicks>=3){ clicks=0; openAdmin(); }
   });
-  return counts;
-}
+  document.addEventListener("keydown",e=>{
+    if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){ e.preventDefault(); openAdmin(); }
+  });
 
-function renderResults(counts){
-  resultsEl.innerHTML="";
+  document.getElementById("closeAdmin").addEventListener("click",closeAdmin);
+  adminModal.addEventListener("click",e=>{ if(e.target===adminModal) closeAdmin(); });
 
-  STEPS.forEach(step=>{
-    if(step.groups){
-      const box = document.createElement("div");
-      box.className = "result-cat";
-      box.innerHTML = `<h3>${step.name}</h3>`;
+  document.getElementById("adminEnter").addEventListener("click",async()=>{
+    const pass=document.getElementById("adminPass").value;
+    try{
+      await API.getVotes(pass);
+      adminPass=pass;
+      adminLogin.style.display="none";
+      adminPanel.style.display="block";
+      loadResults();
+    }catch(e){ adminError.style.display="block"; }
+  });
 
-      step.groups.forEach(group=>{
-        const key = step.id+"::"+group.key;
-        const cc = counts[key];
-        const total = Object.values(cc).reduce((a,b)=>a+b,0);
-        const sorted = Object.entries(cc).sort((a,b)=>b[1]-a[1]);
-        const max = Math.max(1, ...sorted.map(([,n])=>n));
-        const winner = sorted[0] && sorted[0][1]>0 ? sorted[0][0] : null;
+  document.getElementById("refreshResults").addEventListener("click",loadResults);
+  document.getElementById("resetVotes").addEventListener("click",async()=>{
+    if(!confirm("Zerar TODOS os votos? Essa ação não pode ser desfeita.")) return;
+    try{
+      await API.resetVotes(adminPass);
+      showToast("Votação zerada");
+      loadResults();
+      renderStep();
+    }catch(e){ showToast("Erro ao zerar"); }
+  });
 
-        const subTitle = document.createElement("div");
-        subTitle.className = "subgroup-title";
-        subTitle.style.marginTop = "1rem";
-        subTitle.textContent = `${group.label} (${total} votos)`;
-        box.appendChild(subTitle);
+  async function loadResults(){
+    resultsEl.innerHTML='<p class="muted">Carregando...</p>';
+    try{
+      const votes=await API.getVotes(adminPass);
+      const counts=computeCounts(votes);
+      renderResults(counts);
+    }catch(e){
+      resultsEl.innerHTML='<p class="error">Erro ao carregar resultados.</p>';
+    }
+  }
 
-        sorted.forEach(([name,n])=>{
-          const pct = total ? Math.round((n/total)*100) : 0;
-          const row = document.createElement("div");
-          row.className = "result-row" + (name===winner && n>0 ? " winner" : "");
-          row.innerHTML = `<span class="name">${name}</span>
-            <span class="bar"><span style="width:${(n/max)*100}%"></span></span>
-            <span class="count">${n} · ${pct}%</span>`;
-          box.appendChild(row);
+  function computeCounts(votes){
+    const counts={};
+    STEPS.forEach(step=>{
+      if(step.groups){
+        step.groups.forEach(g=>{
+          const key = step.id+"::"+g.key;
+          counts[key]={};
+          g.candidates.forEach(c=>counts[key][c]=0);
         });
+      } else {
+        counts[step.id]={};
+        step.candidates.forEach(c=>counts[step.id][c]=0);
+      }
+    });
+
+    Object.values(votes).forEach(voter=>{
+      Object.entries(voter).forEach(([key,cand])=>{
+        if(counts[key] && cand in counts[key]) counts[key][cand]++;
       });
+    });
+    return counts;
+  }
 
-      resultsEl.appendChild(box);
-    } else {
-      const cc = counts[step.id];
-      const total = Object.values(cc).reduce((a,b)=>a+b,0);
-      const sorted = Object.entries(cc).sort((a,b)=>b[1]-a[1]);
-      const max = Math.max(1, ...sorted.map(([,n])=>n));
-      const winner = sorted[0] && sorted[0][1]>0 ? sorted[0][0] : null;
+  function renderResults(counts){
+    resultsEl.innerHTML="";
+    STEPS.forEach(step=>{
+      if(step.groups){
+        const box = document.createElement("div");
+        box.className = "result-cat";
+        box.innerHTML = `<h3>${step.name}</h3>`;
+        step.groups.forEach(group=>{
+          const key = step.id+"::"+group.key;
+          const cc = counts[key];
+          const total = Object.values(cc).reduce((a,b)=>a+b,0);
+          const sorted = Object.entries(cc).sort((a,b)=>b[1]-a[1]);
+          const max = Math.max(1, ...sorted.map(([,n])=>n));
+          const winner = sorted[0] && sorted[0][1]>0 ? sorted[0][0] : null;
 
-      const box = document.createElement("div");
-      box.className = "result-cat";
-      box.innerHTML = `<h3>${step.name} <span class="muted">(${total} votos)</span></h3>`;
-      sorted.forEach(([name,n])=>{
-        const pct = total ? Math.round((n/total)*100) : 0;
-        const row = document.createElement("div");
-        row.className = "result-row" + (name===winner && n>0 ? " winner" : "");
-        row.innerHTML = `<span class="name">${name}</span>
-          <span class="bar"><span style="width:${(n/max)*100}%"></span></span>
-          <span class="count">${n} · ${pct}%</span>`;
-        box.appendChild(row);
-      });
-      resultsEl.appendChild(box);
-    }
-  });
-}
+          const subTitle = document.createElement("div");
+          subTitle.className = "subgroup-title";
+          subTitle.style.marginTop = "1rem";
+          subTitle.textContent = `${group.label} (${total} votos)`;
+          box.appendChild(subTitle);
 
-/* ================= INIT ================= */
-renderStep();
-</script>
-</body>
-</html>
+          sorted.forEach(([name,n])=>{
+            const pct = total ? Math.round((n/total)*100) : 0;
+            const

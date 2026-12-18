@@ -29,7 +29,9 @@ body{position:relative;overflow-x:hidden;min-height:100vh}
   -webkit-mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
   mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
 }
-header.hero{position:relative;z-index:1;min-height:85vh;display:flex;flex-direction:column;
+
+/* HERO */
+header.hero{position:relative;z-index:1;min-height:78vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem 2rem}
 .hero-inner{max-width:900px}
 .eyebrow{text-transform:uppercase;letter-spacing:.35em;font-size:.75rem;color:var(--gold);
@@ -45,58 +47,81 @@ header.hero{position:relative;z-index:1;min-height:85vh;display:flex;flex-direct
 .subtitle{margin:1.5rem auto 2.5rem;color:var(--muted);max-width:560px;font-size:1.05rem}
 .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.95rem;
-  padding:.95rem 1.8rem;border-radius:999px;text-decoration:none;display:inline-flex;
-  align-items:center;gap:.5rem;transition:transform .15s,box-shadow .2s,background .2s}
+  padding:.9rem 1.7rem;border-radius:999px;text-decoration:none;display:inline-flex;
+  align-items:center;gap:.5rem;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s,color .2s}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#14100a;
   box-shadow:0 8px 30px rgba(245,196,81,.35)}
 .btn-primary:hover{box-shadow:0 10px 40px rgba(245,196,81,.55)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-ghost:disabled{opacity:.35;cursor:not-allowed;border-color:var(--line);color:var(--muted)}
 .btn-danger{background:rgba(224,71,71,.15);color:#ff8c8c;border:1px solid rgba(224,71,71,.4)}
 .btn-danger:hover{background:rgba(224,71,71,.3)}
 .trophy{font-size:clamp(4rem,12vw,8rem);margin-top:2rem;cursor:pointer;user-select:none;
   filter:drop-shadow(0 0 40px rgba(245,196,81,.5));animation:float 4s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
-.section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
-.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
-  gap:1rem;margin-bottom:2rem;border-bottom:1px solid var(--line);padding-bottom:1rem}
-.section-head h2{font-family:"Cinzel",serif;font-size:clamp(1.7rem,4vw,2.4rem);
-  color:var(--gold);letter-spacing:.05em}
-.progress-text{color:var(--muted);font-size:.9rem}
-.categories{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
+
+/* WIZARD (UMA CATEGORIA POR VEZ) */
+.vote-area{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:3rem 1.5rem 4rem}
+.wizard-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-size:.85rem;color:var(--muted);margin-bottom:.8rem;flex-wrap:wrap}
+.wizard-step{font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.progress-bar{height:8px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;margin-bottom:2rem}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-2),var(--gold));
+  border-radius:999px;transition:width .35s ease}
+
+.slide{animation:slideIn .35s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
 .cat-card{background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--line);
-  border-radius:18px;padding:1.4rem;position:relative;overflow:hidden;transition:.25s}
+  border-radius:22px;padding:2rem;position:relative;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.45)}
+.cat-card.main-event{border-color:rgba(245,196,81,.45);
+  background:linear-gradient(160deg,#1a1408,#14100a);
+  box-shadow:0 30px 80px rgba(245,196,81,.16)}
 .cat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:.25s}
-.cat-card:hover{border-color:rgba(245,196,81,.5);transform:translateY(-4px);
-  box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.cat-card:hover::before{opacity:1}
-.cat-card h3{font-family:"Cinzel",serif;font-size:1rem;letter-spacing:.07em;color:var(--gold);
-  margin-bottom:.9rem;text-transform:uppercase}
-.candidates{display:flex;flex-direction:column;gap:.5rem}
-.candidate{display:flex;align-items:center;gap:.7rem;padding:.65rem .85rem;
-  background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;
-  cursor:pointer;font-size:.92rem;user-select:none;transition:.18s}
+  background:linear-gradient(90deg,var(--gold),transparent)}
+.cat-eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:.7rem;color:var(--gold);
+  font-weight:700;margin-bottom:.5rem}
+.cat-title{font-family:"Cinzel",serif;font-size:clamp(1.4rem,4vw,2rem);color:var(--gold);
+  letter-spacing:.05em;margin-bottom:1.2rem;text-transform:uppercase;line-height:1.15}
+.cat-sub{color:var(--muted);font-size:.95rem;margin:-.6rem 0 1.4rem}
+
+/* SUBGRUPOS (OLD / NEW / NPC) */
+.subgroups{display:grid;gap:1.3rem;margin-bottom:1rem}
+.subgroup{border:1px solid var(--line);border-radius:14px;padding:1rem;background:rgba(255,255,255,.02)}
+.subgroup-title{font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.22em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.subgroup-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.candidates{display:flex;flex-direction:column;gap:.55rem}
+.candidate{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;
+  background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;
+  cursor:pointer;font-size:.95rem;user-select:none;transition:.18s}
 .candidate:hover{border-color:var(--gold);background:rgba(245,196,81,.08)}
-.candidate .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);
+.candidate .dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--line);
   flex-shrink:0;transition:.2s}
 .candidate.selected{border-color:var(--gold);background:rgba(245,196,81,.14);
   box-shadow:0 0 0 2px rgba(245,196,81,.15)}
 .candidate.selected .dot{border-color:var(--gold);background:var(--gold);
   box-shadow:inset 0 0 0 2px #0a0a0f}
-.main-vote-card{background:linear-gradient(160deg,#1a1408,#14100a);
-  border:1px solid rgba(245,196,81,.4);border-radius:24px;padding:2.5rem 2rem;text-align:center;
-  box-shadow:0 30px 80px rgba(245,196,81,.15);position:relative;overflow:hidden}
-.main-vote-card::after{content:"★";position:absolute;top:-40px;right:-40px;font-size:14rem;
-  color:rgba(245,196,81,.06);pointer-events:none}
-.main-vote-card h2{font-family:"Cinzel",serif;font-size:clamp(1.4rem,4vw,2.2rem);
-  color:var(--gold);margin:.5rem 0 1rem}
-.main-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:.9rem;margin-top:2rem;text-align:left}
-.footer{text-align:center;padding:3rem 1.5rem;color:var(--muted);font-size:.85rem;
+
+/* NAVEGAÇÃO DO WIZARD */
+.wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+.wizard-nav .spacer{flex:1}
+.wizard-hint{color:var(--muted);font-size:.8rem;text-align:center}
+
+/* PONTO DE VITÓRIA / FIM */
+.finish-card{text-align:center;padding:3rem 2rem}
+.finish-card h2{font-family:"Cinzel",serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--gold);margin-bottom:1rem}
+.finish-card p{color:var(--muted);max-width:480px;margin:0 auto 1.5rem}
+.finish-icon{font-size:5rem;margin-bottom:1rem;filter:drop-shadow(0 0 30px rgba(245,196,81,.6))}
+
+/* FOOTER */
+.footer{text-align:center;padding:2.5rem 1.5rem;color:var(--muted);font-size:.85rem;
   border-top:1px solid var(--line);position:relative;z-index:1}
-/* MODAL ESCONDIDO DE VERDADE */
+
+/* MODAL ADMIN ESCONDIDO */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;z-index:1000;padding:1.5rem}
 .modal.open{display:flex}
@@ -125,12 +150,17 @@ header.hero{position:relative;z-index:1;min-height:85vh;display:flex;flex-direct
   border-radius:999px;transition:width .5s}
 .result-row .count{min-width:64px;text-align:right;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
 .result-row.winner .name{color:var(--gold);font-weight:700}
+
 .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--gold);
   color:#14100a;padding:.9rem 1.6rem;border-radius:999px;font-weight:700;
   box-shadow:0 10px 30px rgba(245,196,81,.4);z-index:2000;display:none}
 .toast.show{display:block;animation:toastIn .3s ease}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
-@media(max-width:640px){.categories{grid-template-columns:1fr}.section{padding:2.5rem 1rem}}
+
+@media(max-width:640px){
+  .cat-card{padding:1.4rem}
+  .vote-area{padding:2rem 1rem 3rem}
+}
 </style>
 </head>
 <body>
@@ -144,38 +174,35 @@ header.hero{position:relative;z-index:1;min-height:85vh;display:flex;flex-direct
       <span class="title-top">THE</span>
       <span class="title-main">SABÃO <em>AWARDS</em></span>
     </h1>
-    <p class="subtitle">Vote nas categorias. O povo decide quem leva o troféu.</p>
+    <p class="subtitle">Vote nas categorias, uma por vez. O povo decide quem leva o troféu.</p>
     <div class="hero-actions">
-      <a href="#categorias" class="btn btn-primary">Começar a votar</a>
+      <a href="#votar" class="btn btn-primary">Começar a votar</a>
     </div>
   </div>
   <div class="trophy" id="secretTrophy" title="🏆">🏆</div>
 </header>
 
-<main>
-  <section id="categorias" class="section">
-    <div class="section-head">
-      <h2>Categorias</h2>
-      <p id="progressText" class="progress-text">0 de 0 categorias votadas</p>
-    </div>
-    <div id="categories" class="categories"></div>
-  </section>
+<main id="votar" class="vote-area">
+  <div class="wizard-top">
+    <span class="wizard-step" id="stepLabel">Categoria 1 de 16</span>
+    <span id="progressText" class="muted">0 de 16 votadas</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
-  <section class="section">
-    <div class="main-vote-card">
-      <p class="eyebrow">Votação principal</p>
-      <h2>MAIOR ACONTECIMENTO DO SABÃO</h2>
-      <p class="muted">O momento que marcou a história do Sabão.</p>
-      <div id="mainEvent" class="candidates main-candidates"></div>
-    </div>
-  </section>
+  <div id="stage"></div>
+
+  <div class="wizard-nav" id="wizardNav">
+    <button id="prevBtn" class="btn btn-ghost">← Anterior</button>
+    <span class="wizard-hint" id="hint">Selecione uma opção para avançar</span>
+    <button id="nextBtn" class="btn btn-primary">Próxima →</button>
+  </div>
 </main>
 
 <footer class="footer">
   <p>THE SABÃO AWARDS · votação aberta</p>
 </footer>
 
-<!-- MODAL ADMIN (totalmente escondido por padrão) -->
+<!-- MODAL ADMIN -->
 <div id="adminModal" class="modal" role="dialog" aria-modal="true">
   <div class="modal-card">
     <button class="modal-close" id="closeAdmin">✕</button>
@@ -200,16 +227,25 @@ header.hero{position:relative;z-index:1;min-height:85vh;display:flex;flex-direct
 
 <script>
 /* ================= DADOS ================= */
+const PERSONAGEM_GROUPS = [
+  { key:"old", label:"Categoria Old", candidates:[
+    "Dino","Yuri Kalashinikov","Jonhy","Carinha da Planta (esquecemos o nome)"
+  ]},
+  { key:"new", label:"Categoria New", candidates:[
+    "Trambiqueiro","Francês","Velho","Valdomiro"
+  ]},
+  { key:"npc", label:"Categoria NPC", candidates:[
+    "César (RPG do Dino)","Gael (RPG do Dino)","Insexto (Hexatombe)",
+    "Greta (Hexatombe)","Ana (Apresto)","Arthur Valensça (Apresto)"
+  ]}
+];
+
 const CATEGORIES = [
   { id:"melhor-smp", name:"Melhor SMP", candidates:["Kryptós SMP","Somake SMP","Realitas","Sonaria"] },
   { id:"melhor-projeto", name:"Melhor Projeto", candidates:["Projeto L.U.T.U.M","Realitas","Draven Silêncio"] },
   { id:"melhor-rpg", name:"Melhor RPG", candidates:["Hexatombe","Toques Pt.2","Apresto","RPG do Dino","A Última Viagem","Aurora Escarlate (RPG do Clollbit)"] },
   { id:"melhor-valorant", name:"Melhor Jogador de Valorant", candidates:["Pedropiccoli","Tikas","Dino","Games"] },
-  { id:"melhor-personagem", name:"Melhor Personagem", candidates:[
-    "Dino","Yuri Kalashinikov","Jonhy","Carinha da Planta (esquecemos o nome)",
-    "Trambiqueiro","Francês","Velho","Valdomiro",
-    "César (RPG do Dino)","Gael (RPG do Dino)","Insexto (Hexatombe)","Greta (Hexatombe)","Ana (Apresto)","Arthur Valensça (Apresto)"
-  ]},
+  { id:"melhor-personagem", name:"Melhor Personagem", groups:PERSONAGEM_GROUPS },
   { id:"melhor-meme", name:"Melhor Meme", candidates:["Lá Esmeralda","A B Ta Liberada","Flahcismo","Nada Fiote","Papaleta","Tripaloski","Insexto"] },
   { id:"melhor-adicao", name:"Melhor Adição ao Sabão", candidates:["Flah","Rugalzord","Russi","Raziel"] },
   { id:"mais-faltou", name:"Pessoa que Mais Faltou Sessões", candidates:["Gal","Lua"] },
@@ -221,12 +257,21 @@ const CATEGORIES = [
   { id:"melhor-video", name:"Melhor Vídeo Raziel", candidates:["Vazio do Minecraft","Tenébris","Cicada","Backrooms","Lobotomy","Omori","Limbus","W.D Gaster","Hora de Aventura"] },
   { id:"melhor-interpretacao", name:"Melhor Interpretação", candidates:["Draven","Dino","Piccoli","Raziel","Games","Gal (Francisco only)"] }
 ];
+
 const MAIN_EVENT = {
   id:"maior-acontecimento",
   name:"Maior Acontecimento do Sabão",
-  candidates:["Expulsão do Clollbit","Guerra Draven e Pedro","Briga Pedro e Soh"]
+  candidates:["Expulsão do Clollbit","Guerra Draven e Pedro","Briga Pedro e Soh"],
+  isMain:true
 };
-const ALL = [...CATEGORIES, MAIN_EVENT];
+
+const STEPS = [...CATEGORIES, MAIN_EVENT];
+
+/* Lista plana de todos os candidatos (para contagem no admin) */
+function allCandidatesOf(cat){
+  if(cat.groups) return cat.groups.flatMap(g=>g.candidates);
+  return cat.candidates;
+}
 
 /* ================= LOCAL STORAGE ================= */
 const VKEY="sabao_voter_id", LKEY="sabao_local_votes";
@@ -238,8 +283,22 @@ function getVoterId(){
 function getLocalVotes(){
   try{ return JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch{ return {}; }
 }
-function setLocalVote(cat,cand){
-  const v=getLocalVotes(); v[cat]=cand; localStorage.setItem(LKEY,JSON.stringify(v));
+function setLocalVote(catId,cand){
+  const v=getLocalVotes(); v[catId]=cand; localStorage.setItem(LKEY,JSON.stringify(v));
+}
+
+/* Para melhor personagem, o voto é salvo por subgrupo:
+   localVotes["melhor-personagem::old"] = "Dino" etc.
+   E também guardamos localVotes["melhor-personagem"] = true quando os 3 estão votados? 
+   Não: para o progresso, consideramos votado se TODOS os subgrupos estiverem votados. */
+function isStepDone(stepId){
+  const v=getLocalVotes();
+  const step=STEPS.find(s=>s.id===stepId);
+  if(!step) return false;
+  if(step.groups){
+    return step.groups.every(g => v[stepId+"::"+g.key]);
+  }
+  return !!v[stepId];
 }
 
 /* ================= API ================= */
@@ -279,57 +338,198 @@ const API = {
   }
 };
 
-/* ================= RENDER ================= */
-function renderCategories(){
-  const container=document.getElementById("categories");
-  const mainContainer=document.getElementById("mainEvent");
-  const localVotes=getLocalVotes();
-  container.innerHTML="";
+/* ================= WIZARD ================= */
+let currentIndex = 0;
+const stage = document.getElementById("stage");
+const stepLabel = document.getElementById("stepLabel");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const hint = document.getElementById("hint");
+const wizardNav = document.getElementById("wizardNav");
 
-  CATEGORIES.forEach(cat=>{
-    const card=document.createElement("div");
-    card.className="cat-card";
-    const h=document.createElement("h3"); h.textContent=cat.name; card.appendChild(h);
-    const list=document.createElement("div"); list.className="candidates";
+function renderStep(){
+  const step = STEPS[currentIndex];
+  const isLast = currentIndex === STEPS.length - 1;
 
-    cat.candidates.forEach(cand=>{
-      const label=document.createElement("label");
-      label.className="candidate"+(localVotes[cat.id]===cand?" selected":"");
-      label.innerHTML='<span class="dot"></span><span>'+cand+'</span>';
-      label.addEventListener("click",()=>selectCandidate(cat,cand,list,label));
+  stepLabel.textContent = `Categoria ${currentIndex+1} de ${STEPS.length}`;
+  updateProgress();
+
+  stage.innerHTML = "";
+  const slide = document.createElement("div");
+  slide.className = "slide";
+
+  const card = document.createElement("div");
+  card.className = "cat-card" + (step.isMain ? " main-event" : "");
+
+  if(step.isMain){
+    card.innerHTML = `
+      <p class="cat-eyebrow">Votação principal</p>
+      <h2 class="cat-title">${step.name}</h2>
+      <p class="cat-sub">O momento que marcou a história do Sabão.</p>
+    `;
+  } else {
+    card.innerHTML = `
+      <h2 class="cat-title">${step.name}</h2>
+    `;
+  }
+
+  const local = getLocalVotes();
+
+  if(step.groups){
+    const groupsWrap = document.createElement("div");
+    groupsWrap.className = "subgroups";
+
+    step.groups.forEach(group=>{
+      const g = document.createElement("div");
+      g.className = "subgroup";
+      g.innerHTML = `<div class="subgroup-title">${group.label}</div>`;
+      const list = document.createElement("div");
+      list.className = "candidates";
+
+      const savedKey = step.id+"::"+group.key;
+      const saved = local[savedKey];
+
+      group.candidates.forEach(cand=>{
+        const label = document.createElement("label");
+        label.className = "candidate" + (saved===cand ? " selected" : "");
+        label.innerHTML = `<span class="dot"></span><span>${cand}</span>`;
+        label.addEventListener("click", ()=>{
+          selectCandidateGroup(step, group, cand, list, label);
+        });
+        list.appendChild(label);
+      });
+
+      g.appendChild(list);
+      groupsWrap.appendChild(g);
+    });
+
+    card.appendChild(groupsWrap);
+  } else {
+    const list = document.createElement("div");
+    list.className = "candidates";
+
+    step.candidates.forEach(cand=>{
+      const label = document.createElement("label");
+      label.className = "candidate" + (local[step.id]===cand ? " selected" : "");
+      label.innerHTML = `<span class="dot"></span><span>${cand}</span>`;
+      label.addEventListener("click", ()=>{
+        selectCandidate(step, cand, list, label);
+      });
       list.appendChild(label);
     });
+
     card.appendChild(list);
-    container.appendChild(card);
-  });
+  }
 
-  mainContainer.innerHTML="";
-  MAIN_EVENT.candidates.forEach(cand=>{
-    const label=document.createElement("label");
-    label.className="candidate"+(localVotes[MAIN_EVENT.id]===cand?" selected":"");
-    label.innerHTML='<span class="dot"></span><span>'+cand+'</span>';
-    label.addEventListener("click",()=>selectCandidate(MAIN_EVENT,cand,mainContainer,label));
-    mainContainer.appendChild(label);
-  });
+  slide.appendChild(card);
+  stage.appendChild(slide);
 
-  updateProgress();
+  // Botões
+  prevBtn.disabled = currentIndex === 0;
+  if(isLast){
+    nextBtn.textContent = "Finalizar 🏆";
+  } else {
+    nextBtn.textContent = "Próxima →";
+  }
+
+  updateHint();
 }
 
-function selectCandidate(cat,cand,listEl,labelEl){
+function selectCandidate(step, cand, listEl, labelEl){
   Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
   labelEl.classList.add("selected");
-  API.sendVote(cat.id,cand).then(()=>{
-    updateProgress();
-    showToast('Voto registrado em "'+cat.name+'"');
-  });
+  API.sendVote(step.id, cand);
+  showToast(`Voto em "${step.name}" registrado`);
+  updateProgress();
+  updateHint();
+}
+
+function selectCandidateGroup(step, group, cand, listEl, labelEl){
+  Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
+  labelEl.classList.add("selected");
+  const key = step.id+"::"+group.key;
+  API.sendVote(key, cand);
+  showToast(`${group.label}: voto registrado`);
+  updateProgress();
+  updateHint();
 }
 
 function updateProgress(){
-  const local=getLocalVotes();
-  const done=ALL.filter(c=>local[c.id]).length;
-  document.getElementById("progressText").textContent=done+" de "+ALL.length+" categorias votadas";
+  const done = STEPS.filter(s => isStepDone(s.id)).length;
+  progressText.textContent = `${done} de ${STEPS.length} votadas`;
+  const pct = (done / STEPS.length) * 100;
+  progressFill.style.width = pct + "%";
 }
 
+function updateHint(){
+  const step = STEPS[currentIndex];
+  if(step.groups){
+    const local = getLocalVotes();
+    const missing = step.groups.filter(g => !local[step.id+"::"+g.key]).map(g=>g.label);
+    if(missing.length){
+      hint.textContent = "Escolha 1 em: " + missing.join(", ");
+    } else {
+      hint.textContent = "Tudo votado nessa categoria!";
+    }
+  } else {
+    const local = getLocalVotes();
+    hint.textContent = local[step.id] ? "Voto registrado! Pode avançar." : "Selecione uma opção para avançar";
+  }
+}
+
+/* ================= NAVEGAÇÃO ================= */
+prevBtn.addEventListener("click", ()=>{
+  if(currentIndex > 0){ currentIndex--; renderStep(); }
+});
+
+nextBtn.addEventListener("click", ()=>{
+  const step = STEPS[currentIndex];
+  if(step.groups){
+    const local = getLocalVotes();
+    const allDone = step.groups.every(g => local[step.id+"::"+g.key]);
+    if(!allDone){
+      showToast("Escolha 1 em cada grupo (Old, New e NPC)");
+      return;
+    }
+  } else {
+    const local = getLocalVotes();
+    if(!local[step.id]){
+      showToast("Selecione uma opção antes de avançar");
+      return;
+    }
+  }
+
+  if(currentIndex === STEPS.length - 1){
+    showFinish();
+  } else {
+    currentIndex++;
+    renderStep();
+    window.scrollTo({top: document.getElementById("votar").offsetTop - 20, behavior:"smooth"});
+  }
+});
+
+function showFinish(){
+  wizardNav.style.display = "none";
+  stepLabel.textContent = "Votação concluída";
+  progressFill.style.width = "100%";
+  stage.innerHTML = `
+    <div class="cat-card finish-card">
+      <div class="finish-icon">🏆</div>
+      <h2>Valeu por votar!</h2>
+      <p>Seus votos foram registrados no THE SABÃO AWARDS. Agora é só esperar a premiação.</p>
+      <button class="btn btn-ghost" id="reviewBtn">Revisar votos</button>
+    </div>
+  `;
+  document.getElementById("reviewBtn").addEventListener("click", ()=>{
+    wizardNav.style.display = "flex";
+    currentIndex = 0;
+    renderStep();
+  });
+}
+
+/* ================= TOAST ================= */
 let toastTimer;
 function showToast(msg){
   const el=document.getElementById("toast");
@@ -339,7 +539,7 @@ function showToast(msg){
   toastTimer=setTimeout(()=>el.classList.remove("show"),1800);
 }
 
-/* ================= ADMIN (ESCONDIDO) ================= */
+/* ================= ADMIN ESCONDIDO ================= */
 let adminPass=null;
 const adminModal=document.getElementById("adminModal");
 const adminLogin=document.getElementById("adminLogin");
@@ -351,18 +551,13 @@ function openAdmin(){
   adminModal.classList.add("open");
   adminError.style.display="none";
   if(adminPass){ loadResults(); }
-  else{
-    adminLogin.style.display="block";
-    adminPanel.style.display="none";
-  }
+  else{ adminLogin.style.display="block"; adminPanel.style.display="none"; }
 }
 function closeAdmin(){ adminModal.classList.remove("open"); }
 
-// Atalho secreto 1: URL com #admin
 if(location.hash==="#admin"){ setTimeout(openAdmin,300); }
 window.addEventListener("hashchange",()=>{ if(location.hash==="#admin") openAdmin(); });
 
-// Atalho secreto 2: 3 cliques rápidos no troféu
 let clicks=0, clickTimer;
 document.getElementById("secretTrophy").addEventListener("click",()=>{
   clicks++;
@@ -370,8 +565,6 @@ document.getElementById("secretTrophy").addEventListener("click",()=>{
   clickTimer=setTimeout(()=>clicks=0,600);
   if(clicks>=3){ clicks=0; openAdmin(); }
 });
-
-// Atalho secreto 3: teclado (Ctrl+Shift+A)
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){ e.preventDefault(); openAdmin(); }
 });
@@ -387,20 +580,17 @@ document.getElementById("adminEnter").addEventListener("click",async()=>{
     adminLogin.style.display="none";
     adminPanel.style.display="block";
     loadResults();
-  }catch(e){
-    adminError.style.display="block";
-  }
+  }catch(e){ adminError.style.display="block"; }
 });
 
 document.getElementById("refreshResults").addEventListener("click",loadResults);
-
 document.getElementById("resetVotes").addEventListener("click",async()=>{
   if(!confirm("Zerar TODOS os votos? Essa ação não pode ser desfeita.")) return;
   try{
     await API.resetVotes(adminPass);
     showToast("Votação zerada");
     loadResults();
-    renderCategories();
+    renderStep();
   }catch(e){ showToast("Erro ao zerar"); }
 });
 
@@ -417,41 +607,19 @@ async function loadResults(){
 
 function computeCounts(votes){
   const counts={};
-  ALL.forEach(c=>{ counts[c.id]={}; c.candidates.forEach(cand=>counts[c.id][cand]=0); });
+  STEPS.forEach(step=>{
+    if(step.groups){
+      step.groups.forEach(g=>{
+        const key = step.id+"::"+g.key;
+        counts[key]={};
+        g.candidates.forEach(c=>counts[key][c]=0);
+      });
+    } else {
+      counts[step.id]={};
+      step.candidates.forEach(c=>counts[step.id][c]=0);
+    }
+  });
+
   Object.values(votes).forEach(voter=>{
-    Object.entries(voter).forEach(([catId,cand])=>{
-      if(counts[catId]&&cand in counts[catId]) counts[catId][cand]++;
-    });
-  });
-  return counts;
-}
-
-function renderResults(counts){
-  resultsEl.innerHTML="";
-  ALL.forEach(cat=>{
-    const cc=counts[cat.id];
-    const total=Object.values(cc).reduce((a,b)=>a+b,0);
-    const sorted=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
-    const max=Math.max(1,...sorted.map(([,n])=>n));
-    const winner=sorted[0]&&sorted[0][1]>0?sorted[0][0]:null;
-
-    const box=document.createElement("div"); box.className="result-cat";
-    box.innerHTML="<h3>"+cat.name+' <span class="muted">('+total+' votos)</span></h3>';
-    sorted.forEach(([name,n])=>{
-      const pct=total?Math.round((n/total)*100):0;
-      const row=document.createElement("div");
-      row.className="result-row"+(name===winner&&n>0?" winner":"");
-      row.innerHTML='<span class="name">'+name+'</span>'+
-        '<span class="bar"><span style="width:'+((n/max)*100)+'%"></span></span>'+
-        '<span class="count">'+n+' · '+pct+'%</span>';
-      box.appendChild(row);
-    });
-    resultsEl.appendChild(box);
-  });
-}
-
-/* ================= INIT ================= */
-renderCategories();
-</script>
-</body>
-</html>
+    Object.entries(voter).forEach(([key,cand])=>{
+      if(counts[key] && cand in counts[key

@@ -1,79 +1,457 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE SABÃO AWARDS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE SABÃO AWARDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --gold:#f5c451; --gold-2:#d99b2b; --bg:#0a0a0f; --bg-2:#12121a;
+  --card:#16161f; --card-2:#1c1c28; --line:#2a2a3a; --text:#f3f3f7;
+  --muted:#9a9ab0; --danger:#e04747;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;scroll-behavior:smooth}
+body{position:relative;overflow-x:hidden;min-height:100vh}
+.bg-glow{position:fixed;inset:-20%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(245,196,81,.18), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(217,155,43,.12), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(120,80,255,.12), transparent 50%);
+}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
+  mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
+}
+header.hero{position:relative;z-index:1;min-height:85vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem 2rem}
+.hero-inner{max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.35em;font-size:.75rem;color:var(--gold);
+  font-weight:700;margin-bottom:1rem}
+.title{display:flex;flex-direction:column;line-height:1}
+.title-top{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(1.2rem,3vw,2rem);
+  color:var(--muted);letter-spacing:.5em;margin-bottom:.3rem}
+.title-main{font-family:"Cinzel",serif;font-weight:900;font-size:clamp(2.8rem,10vw,7rem);
+  background:linear-gradient(180deg,#fff 0%,var(--gold) 45%,var(--gold-2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(245,196,81,.35));letter-spacing:.04em}
+.title-main em{font-style:normal;display:block;font-size:.55em;letter-spacing:.3em;margin-top:-.1em}
+.subtitle{margin:1.5rem auto 2.5rem;color:var(--muted);max-width:560px;font-size:1.05rem}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.95rem;
+  padding:.95rem 1.8rem;border-radius:999px;text-decoration:none;display:inline-flex;
+  align-items:center;gap:.5rem;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#14100a;
+  box-shadow:0 8px 30px rgba(245,196,81,.35)}
+.btn-primary:hover{box-shadow:0 10px 40px rgba(245,196,81,.55)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:rgba(224,71,71,.15);color:#ff8c8c;border:1px solid rgba(224,71,71,.4)}
+.btn-danger:hover{background:rgba(224,71,71,.3)}
+.trophy{font-size:clamp(4rem,12vw,8rem);margin-top:2rem;cursor:pointer;user-select:none;
+  filter:drop-shadow(0 0 40px rgba(245,196,81,.5));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
+  gap:1rem;margin-bottom:2rem;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.section-head h2{font-family:"Cinzel",serif;font-size:clamp(1.7rem,4vw,2.4rem);
+  color:var(--gold);letter-spacing:.05em}
+.progress-text{color:var(--muted);font-size:.9rem}
+.categories{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
+.cat-card{background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--line);
+  border-radius:18px;padding:1.4rem;position:relative;overflow:hidden;transition:.25s}
+.cat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:.25s}
+.cat-card:hover{border-color:rgba(245,196,81,.5);transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.cat-card:hover::before{opacity:1}
+.cat-card h3{font-family:"Cinzel",serif;font-size:1rem;letter-spacing:.07em;color:var(--gold);
+  margin-bottom:.9rem;text-transform:uppercase}
+.candidates{display:flex;flex-direction:column;gap:.5rem}
+.candidate{display:flex;align-items:center;gap:.7rem;padding:.65rem .85rem;
+  background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;
+  cursor:pointer;font-size:.92rem;user-select:none;transition:.18s}
+.candidate:hover{border-color:var(--gold);background:rgba(245,196,81,.08)}
+.candidate .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);
+  flex-shrink:0;transition:.2s}
+.candidate.selected{border-color:var(--gold);background:rgba(245,196,81,.14);
+  box-shadow:0 0 0 2px rgba(245,196,81,.15)}
+.candidate.selected .dot{border-color:var(--gold);background:var(--gold);
+  box-shadow:inset 0 0 0 2px #0a0a0f}
+.main-vote-card{background:linear-gradient(160deg,#1a1408,#14100a);
+  border:1px solid rgba(245,196,81,.4);border-radius:24px;padding:2.5rem 2rem;text-align:center;
+  box-shadow:0 30px 80px rgba(245,196,81,.15);position:relative;overflow:hidden}
+.main-vote-card::after{content:"★";position:absolute;top:-40px;right:-40px;font-size:14rem;
+  color:rgba(245,196,81,.06);pointer-events:none}
+.main-vote-card h2{font-family:"Cinzel",serif;font-size:clamp(1.4rem,4vw,2.2rem);
+  color:var(--gold);margin:.5rem 0 1rem}
+.main-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:.9rem;margin-top:2rem;text-align:left}
+.footer{text-align:center;padding:3rem 1.5rem;color:var(--muted);font-size:.85rem;
+  border-top:1px solid var(--line);position:relative;z-index:1}
+/* MODAL ESCONDIDO DE VERDADE */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;z-index:1000;padding:1.5rem}
+.modal.open{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:2rem;width:100%;max-width:900px;max-height:88vh;overflow-y:auto;
+  position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-card h2{font-family:"Cinzel",serif;color:var(--gold);margin-bottom:1rem}
+.modal-close{position:absolute;top:1rem;right:1rem;background:transparent;
+  border:1px solid var(--line);color:var(--muted);width:36px;height:36px;border-radius:50%;
+  cursor:pointer;font-size:1rem}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+#adminLogin input{width:100%;padding:.9rem 1rem;background:var(--bg-2);
+  border:1px solid var(--line);border-radius:10px;color:var(--text);margin:.8rem 0 1rem;font-size:1rem}
+#adminLogin input:focus{outline:none;border-color:var(--gold)}
+.error{color:#ff8c8c;font-size:.85rem;margin-top:.6rem}
+.muted{color:var(--muted);font-size:.9rem}
+.admin-actions{display:flex;gap:1rem;margin:1.5rem 0;flex-wrap:wrap}
+.results{display:grid;gap:1.5rem}
+.result-cat{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+.result-cat h3{font-family:"Cinzel",serif;color:var(--gold);font-size:.95rem;
+  letter-spacing:.06em;margin-bottom:1rem;text-transform:uppercase}
+.result-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem;font-size:.88rem}
+.result-row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-row .bar{flex:2;height:10px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+.result-row .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold));
+  border-radius:999px;transition:width .5s}
+.result-row .count{min-width:64px;text-align:right;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.result-row.winner .name{color:var(--gold);font-weight:700}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--gold);
+  color:#14100a;padding:.9rem 1.6rem;border-radius:999px;font-weight:700;
+  box-shadow:0 10px 30px rgba(245,196,81,.4);z-index:2000;display:none}
+.toast.show{display:block;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:640px){.categories{grid-template-columns:1fr}.section{padding:2.5rem 1rem}}
+</style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">A premiação oficial do servidor</p>
-      <h1 class="title">
-        <span class="title-top">THE</span>
-        <span class="title-main">SABÃO <em>AWARDS</em></span>
-      </h1>
-      <p class="subtitle">Vote nas categorias. O povo decide quem leva o troféu.</p>
-      <div class="hero-actions">
-        <a href="#categorias" class="btn btn-primary">Começar a votar</a>
-        <button id="openAdmin" class="btn btn-ghost">Painel Admin</button>
-      </div>
-    </div>
-    <div class="trophy" aria-hidden="true">🏆</div>
-  </header>
-
-  <main>
-    <section id="categorias" class="section">
-      <div class="section-head">
-        <h2>Categorias</h2>
-        <p id="progressText" class="progress-text">0 de 0 categorias votadas</p>
-      </div>
-      <div id="categories" class="categories"></div>
-    </section>
-
-    <section class="section main-vote">
-      <div class="main-vote-card">
-        <p class="eyebrow">Votação principal</p>
-        <h2>MAIOR ACONTECIMENTO DO SABÃO</h2>
-        <p class="muted">O momento que marcou a história do Sabão.</p>
-        <div id="mainEvent" class="candidates main-candidates"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>THE SABÃO AWARDS · votação aberta</p>
-  </footer>
-
-  <!-- Modal Admin -->
-  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button class="modal-close" id="closeAdmin">✕</button>
-      <h2>Painel Admin</h2>
-      <div id="adminLogin">
-        <p class="muted">Digite a senha de administrador.</p>
-        <input id="adminPass" type="password" placeholder="Senha" />
-        <button id="adminEnter" class="btn btn-primary">Entrar</button>
-        <p id="adminError" class="error hidden">Senha incorreta.</p>
-      </div>
-      <div id="adminPanel" class="hidden">
-        <div class="admin-actions">
-          <button id="refreshResults" class="btn btn-primary">Atualizar</button>
-          <button id="resetVotes" class="btn btn-danger">Zerar votação</button>
-        </div>
-        <div id="results" class="results"></div>
-      </div>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">A premiação oficial do servidor</p>
+    <h1 class="title">
+      <span class="title-top">THE</span>
+      <span class="title-main">SABÃO <em>AWARDS</em></span>
+    </h1>
+    <p class="subtitle">Vote nas categorias. O povo decide quem leva o troféu.</p>
+    <div class="hero-actions">
+      <a href="#categorias" class="btn btn-primary">Começar a votar</a>
     </div>
   </div>
+  <div class="trophy" id="secretTrophy" title="🏆">🏆</div>
+</header>
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="/app.js"></script>
+<main>
+  <section id="categorias" class="section">
+    <div class="section-head">
+      <h2>Categorias</h2>
+      <p id="progressText" class="progress-text">0 de 0 categorias votadas</p>
+    </div>
+    <div id="categories" class="categories"></div>
+  </section>
+
+  <section class="section">
+    <div class="main-vote-card">
+      <p class="eyebrow">Votação principal</p>
+      <h2>MAIOR ACONTECIMENTO DO SABÃO</h2>
+      <p class="muted">O momento que marcou a história do Sabão.</p>
+      <div id="mainEvent" class="candidates main-candidates"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>THE SABÃO AWARDS · votação aberta</p>
+</footer>
+
+<!-- MODAL ADMIN (totalmente escondido por padrão) -->
+<div id="adminModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-close" id="closeAdmin">✕</button>
+    <h2>Painel Admin</h2>
+    <div id="adminLogin">
+      <p class="muted">Digite a senha de administrador.</p>
+      <input id="adminPass" type="password" placeholder="Senha" autocomplete="off" />
+      <button id="adminEnter" class="btn btn-primary">Entrar</button>
+      <p id="adminError" class="error" style="display:none">Senha incorreta.</p>
+    </div>
+    <div id="adminPanel" style="display:none">
+      <div class="admin-actions">
+        <button id="refreshResults" class="btn btn-primary">Atualizar</button>
+        <button id="resetVotes" class="btn btn-danger">Zerar votação</button>
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================= DADOS ================= */
+const CATEGORIES = [
+  { id:"melhor-smp", name:"Melhor SMP", candidates:["Kryptós SMP","Somake SMP","Realitas","Sonaria"] },
+  { id:"melhor-projeto", name:"Melhor Projeto", candidates:["Projeto L.U.T.U.M","Realitas","Draven Silêncio"] },
+  { id:"melhor-rpg", name:"Melhor RPG", candidates:["Hexatombe","Toques Pt.2","Apresto","RPG do Dino","A Última Viagem","Aurora Escarlate (RPG do Clollbit)"] },
+  { id:"melhor-valorant", name:"Melhor Jogador de Valorant", candidates:["Pedropiccoli","Tikas","Dino","Games"] },
+  { id:"melhor-personagem", name:"Melhor Personagem", candidates:[
+    "Dino","Yuri Kalashinikov","Jonhy","Carinha da Planta (esquecemos o nome)",
+    "Trambiqueiro","Francês","Velho","Valdomiro",
+    "César (RPG do Dino)","Gael (RPG do Dino)","Insexto (Hexatombe)","Greta (Hexatombe)","Ana (Apresto)","Arthur Valensça (Apresto)"
+  ]},
+  { id:"melhor-meme", name:"Melhor Meme", candidates:["Lá Esmeralda","A B Ta Liberada","Flahcismo","Nada Fiote","Papaleta","Tripaloski","Insexto"] },
+  { id:"melhor-adicao", name:"Melhor Adição ao Sabão", candidates:["Flah","Rugalzord","Russi","Raziel"] },
+  { id:"mais-faltou", name:"Pessoa que Mais Faltou Sessões", candidates:["Gal","Lua"] },
+  { id:"melhor-mestre", name:"Melhor Mestre", candidates:["Dino","Draven","Pedro Piccoli"] },
+  { id:"maior-cavaleiro", name:"Maior Cavaleiro do Apocalipse", candidates:["Clollbit","Soh","Lua"] },
+  { id:"mais-adiada", name:"Coisa que Mais Foi Adiada", candidates:["Hexatombe","RPG do Dino","Apresto"] },
+  { id:"ideia-mais-foda", name:"Ideia Mais Foda", candidates:["Projeto L.U.T.U.M","Realitas"] },
+  { id:"jogo-mais-jogado", name:"Jogo Mais Jogado", candidates:["Minecraft","Valorant","Larps Momentâneos (ex. Repo e Peak)"] },
+  { id:"melhor-video", name:"Melhor Vídeo Raziel", candidates:["Vazio do Minecraft","Tenébris","Cicada","Backrooms","Lobotomy","Omori","Limbus","W.D Gaster","Hora de Aventura"] },
+  { id:"melhor-interpretacao", name:"Melhor Interpretação", candidates:["Draven","Dino","Piccoli","Raziel","Games","Gal (Francisco only)"] }
+];
+const MAIN_EVENT = {
+  id:"maior-acontecimento",
+  name:"Maior Acontecimento do Sabão",
+  candidates:["Expulsão do Clollbit","Guerra Draven e Pedro","Briga Pedro e Soh"]
+};
+const ALL = [...CATEGORIES, MAIN_EVENT];
+
+/* ================= LOCAL STORAGE ================= */
+const VKEY="sabao_voter_id", LKEY="sabao_local_votes";
+function getVoterId(){
+  let id=localStorage.getItem(VKEY);
+  if(!id){ id="v_"+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem(VKEY,id); }
+  return id;
+}
+function getLocalVotes(){
+  try{ return JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch{ return {}; }
+}
+function setLocalVote(cat,cand){
+  const v=getLocalVotes(); v[cat]=cand; localStorage.setItem(LKEY,JSON.stringify(v));
+}
+
+/* ================= API ================= */
+const API = {
+  async sendVote(category,candidate){
+    const voterId=getVoterId();
+    setLocalVote(category,candidate);
+    try{
+      await fetch("/api/votes",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({voterId,category,candidate})
+      });
+    }catch(e){}
+  },
+  async getVotes(pass){
+    let serverVotes={};
+    try{
+      const res=await fetch("/api/votes?pass="+encodeURIComponent(pass));
+      if(res.status===401) throw new Error("unauthorized");
+      if(res.ok){ const data=await res.json(); serverVotes=data.votes||{}; }
+    }catch(e){
+      if(e.message==="unauthorized") throw e;
+    }
+    const local=getLocalVotes();
+    if(Object.keys(local).length>0){
+      const vid=getVoterId();
+      serverVotes[vid]={...(serverVotes[vid]||{}),...local};
+    }
+    return serverVotes;
+  },
+  async resetVotes(pass){
+    const res=await fetch("/api/votes?pass="+encodeURIComponent(pass),{method:"DELETE"});
+    if(!res.ok) throw new Error("fail");
+    localStorage.removeItem(LKEY);
+    localStorage.removeItem(VKEY);
+  }
+};
+
+/* ================= RENDER ================= */
+function renderCategories(){
+  const container=document.getElementById("categories");
+  const mainContainer=document.getElementById("mainEvent");
+  const localVotes=getLocalVotes();
+  container.innerHTML="";
+
+  CATEGORIES.forEach(cat=>{
+    const card=document.createElement("div");
+    card.className="cat-card";
+    const h=document.createElement("h3"); h.textContent=cat.name; card.appendChild(h);
+    const list=document.createElement("div"); list.className="candidates";
+
+    cat.candidates.forEach(cand=>{
+      const label=document.createElement("label");
+      label.className="candidate"+(localVotes[cat.id]===cand?" selected":"");
+      label.innerHTML='<span class="dot"></span><span>'+cand+'</span>';
+      label.addEventListener("click",()=>selectCandidate(cat,cand,list,label));
+      list.appendChild(label);
+    });
+    card.appendChild(list);
+    container.appendChild(card);
+  });
+
+  mainContainer.innerHTML="";
+  MAIN_EVENT.candidates.forEach(cand=>{
+    const label=document.createElement("label");
+    label.className="candidate"+(localVotes[MAIN_EVENT.id]===cand?" selected":"");
+    label.innerHTML='<span class="dot"></span><span>'+cand+'</span>';
+    label.addEventListener("click",()=>selectCandidate(MAIN_EVENT,cand,mainContainer,label));
+    mainContainer.appendChild(label);
+  });
+
+  updateProgress();
+}
+
+function selectCandidate(cat,cand,listEl,labelEl){
+  Array.from(listEl.children).forEach(el=>el.classList.remove("selected"));
+  labelEl.classList.add("selected");
+  API.sendVote(cat.id,cand).then(()=>{
+    updateProgress();
+    showToast('Voto registrado em "'+cat.name+'"');
+  });
+}
+
+function updateProgress(){
+  const local=getLocalVotes();
+  const done=ALL.filter(c=>local[c.id]).length;
+  document.getElementById("progressText").textContent=done+" de "+ALL.length+" categorias votadas";
+}
+
+let toastTimer;
+function showToast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1800);
+}
+
+/* ================= ADMIN (ESCONDIDO) ================= */
+let adminPass=null;
+const adminModal=document.getElementById("adminModal");
+const adminLogin=document.getElementById("adminLogin");
+const adminPanel=document.getElementById("adminPanel");
+const adminError=document.getElementById("adminError");
+const resultsEl=document.getElementById("results");
+
+function openAdmin(){
+  adminModal.classList.add("open");
+  adminError.style.display="none";
+  if(adminPass){ loadResults(); }
+  else{
+    adminLogin.style.display="block";
+    adminPanel.style.display="none";
+  }
+}
+function closeAdmin(){ adminModal.classList.remove("open"); }
+
+// Atalho secreto 1: URL com #admin
+if(location.hash==="#admin"){ setTimeout(openAdmin,300); }
+window.addEventListener("hashchange",()=>{ if(location.hash==="#admin") openAdmin(); });
+
+// Atalho secreto 2: 3 cliques rápidos no troféu
+let clicks=0, clickTimer;
+document.getElementById("secretTrophy").addEventListener("click",()=>{
+  clicks++;
+  clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>clicks=0,600);
+  if(clicks>=3){ clicks=0; openAdmin(); }
+});
+
+// Atalho secreto 3: teclado (Ctrl+Shift+A)
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){ e.preventDefault(); openAdmin(); }
+});
+
+document.getElementById("closeAdmin").addEventListener("click",closeAdmin);
+adminModal.addEventListener("click",e=>{ if(e.target===adminModal) closeAdmin(); });
+
+document.getElementById("adminEnter").addEventListener("click",async()=>{
+  const pass=document.getElementById("adminPass").value;
+  try{
+    await API.getVotes(pass);
+    adminPass=pass;
+    adminLogin.style.display="none";
+    adminPanel.style.display="block";
+    loadResults();
+  }catch(e){
+    adminError.style.display="block";
+  }
+});
+
+document.getElementById("refreshResults").addEventListener("click",loadResults);
+
+document.getElementById("resetVotes").addEventListener("click",async()=>{
+  if(!confirm("Zerar TODOS os votos? Essa ação não pode ser desfeita.")) return;
+  try{
+    await API.resetVotes(adminPass);
+    showToast("Votação zerada");
+    loadResults();
+    renderCategories();
+  }catch(e){ showToast("Erro ao zerar"); }
+});
+
+async function loadResults(){
+  resultsEl.innerHTML='<p class="muted">Carregando...</p>';
+  try{
+    const votes=await API.getVotes(adminPass);
+    const counts=computeCounts(votes);
+    renderResults(counts);
+  }catch(e){
+    resultsEl.innerHTML='<p class="error">Erro ao carregar resultados.</p>';
+  }
+}
+
+function computeCounts(votes){
+  const counts={};
+  ALL.forEach(c=>{ counts[c.id]={}; c.candidates.forEach(cand=>counts[c.id][cand]=0); });
+  Object.values(votes).forEach(voter=>{
+    Object.entries(voter).forEach(([catId,cand])=>{
+      if(counts[catId]&&cand in counts[catId]) counts[catId][cand]++;
+    });
+  });
+  return counts;
+}
+
+function renderResults(counts){
+  resultsEl.innerHTML="";
+  ALL.forEach(cat=>{
+    const cc=counts[cat.id];
+    const total=Object.values(cc).reduce((a,b)=>a+b,0);
+    const sorted=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
+    const max=Math.max(1,...sorted.map(([,n])=>n));
+    const winner=sorted[0]&&sorted[0][1]>0?sorted[0][0]:null;
+
+    const box=document.createElement("div"); box.className="result-cat";
+    box.innerHTML="<h3>"+cat.name+' <span class="muted">('+total+' votos)</span></h3>';
+    sorted.forEach(([name,n])=>{
+      const pct=total?Math.round((n/total)*100):0;
+      const row=document.createElement("div");
+      row.className="result-row"+(name===winner&&n>0?" winner":"");
+      row.innerHTML='<span class="name">'+name+'</span>'+
+        '<span class="bar"><span style="width:'+((n/max)*100)+'%"></span></span>'+
+        '<span class="count">'+n+' · '+pct+'%</span>';
+      box.appendChild(row);
+    });
+    resultsEl.appendChild(box);
+  });
+}
+
+/* ================= INIT ================= */
+renderCategories();
+</script>
 </body>
 </html>

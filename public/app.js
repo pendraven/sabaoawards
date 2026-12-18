@@ -283,4 +283,23 @@ function renderResults(counts) {
     box.className = "result-cat";
     box.innerHTML = `<h3>${cat.name} <span class="muted">(${total} votos)</span></h3>`;
 
-    sorted.forEach(([name, n
+    sorted.forEach(([name, n]) => {
+      const pct = total ? Math.round((n / total) * 100) : 0;
+      const row = document.createElement("div");
+      row.className = "result-row" + (name === winnerName && n > 0 ? " winner" : "");
+      row.innerHTML = `
+        <span class="name">${name}</span>
+        <span class="bar"><span style="width:${(n / max) * 100}%"></span></span>
+        <span class="count">${n} · ${pct}%</span>
+      `;
+      box.appendChild(row);
+    });
+
+    resultsEl.appendChild(box);
+  });
+}
+
+/* =========================================================
+   Init
+   ========================================================= */
+renderCategories();

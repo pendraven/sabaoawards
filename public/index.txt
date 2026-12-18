@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SABÃO AWARDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">A premiação oficial do servidor</p>
+      <h1 class="title">
+        <span class="title-top">THE</span>
+        <span class="title-main">SABÃO <em>AWARDS</em></span>
+      </h1>
+      <p class="subtitle">Vote nas categorias. O povo decide quem leva o troféu.</p>
+      <div class="hero-actions">
+        <a href="#categorias" class="btn btn-primary">Começar a votar</a>
+        <button id="openAdmin" class="btn btn-ghost">Painel Admin</button>
+      </div>
+    </div>
+    <div class="trophy" aria-hidden="true">🏆</div>
+  </header>
+
+  <main>
+    <section id="categorias" class="section">
+      <div class="section-head">
+        <h2>Categorias</h2>
+        <p id="progressText" class="progress-text">0 de 0 categorias votadas</p>
+      </div>
+      <div id="categories" class="categories"></div>
+    </section>
+
+    <section class="section main-vote">
+      <div class="main-vote-card">
+        <p class="eyebrow">Votação principal</p>
+        <h2>MAIOR ACONTECIMENTO DO SABÃO</h2>
+        <p class="muted">O momento que marcou a história do Sabão.</p>
+        <div id="mainEvent" class="candidates main-candidates"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>THE SABÃO AWARDS · votação aberta</p>
+  </footer>
+
+  <!-- Modal Admin -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAdmin">✕</button>
+      <h2>Painel Admin</h2>
+      <div id="adminLogin">
+        <p class="muted">Digite a senha de administrador.</p>
+        <input id="adminPass" type="password" placeholder="Senha" />
+        <button id="adminEnter" class="btn btn-primary">Entrar</button>
+        <p id="adminError" class="error hidden">Senha incorreta.</p>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <div class="admin-actions">
+          <button id="refreshResults" class="btn btn-primary">Atualizar</button>
+          <button id="resetVotes" class="btn btn-danger">Zerar votação</button>
+        </div>
+        <div id="results" class="results"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

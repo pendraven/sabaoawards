@@ -29,7 +29,6 @@ body{position:relative;overflow-x:hidden;min-height:100vh}
   -webkit-mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
   mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
 }
-
 header.hero{position:relative;z-index:1;min-height:70vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem 2rem}
 .hero-inner{max-width:900px}
@@ -68,7 +67,6 @@ header.hero{position:relative;z-index:1;min-height:70vh;display:flex;flex-direct
 .progress-bar{height:8px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;margin-bottom:2rem}
 .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-2),var(--gold));
   border-radius:999px;transition:width .35s ease}
-
 .slide{animation:slideIn .35s ease}
 @keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
 
@@ -105,12 +103,10 @@ header.hero{position:relative;z-index:1;min-height:70vh;display:flex;flex-direct
 
 .wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
 .wizard-hint{color:var(--muted);font-size:.8rem;text-align:center;flex:1}
-
 .finish-card{text-align:center;padding:3rem 2rem}
 .finish-card h2{font-family:"Cinzel",serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--gold);margin-bottom:1rem}
 .finish-card p{color:var(--muted);max-width:480px;margin:0 auto 1.5rem}
 .finish-icon{font-size:5rem;margin-bottom:1rem;filter:drop-shadow(0 0 30px rgba(245,196,81,.6))}
-
 .footer{text-align:center;padding:2.5rem 1.5rem;color:var(--muted);font-size:.85rem;
   border-top:1px solid var(--line);position:relative;z-index:1}
 
@@ -180,9 +176,7 @@ header.hero{position:relative;z-index:1;min-height:70vh;display:flex;flex-direct
     <span id="progressText" class="muted">0 de 16 votadas</span>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
   <div id="stage"></div>
-
   <div class="wizard-nav" id="wizardNav">
     <button id="prevBtn" class="btn btn-ghost">← Anterior</button>
     <span class="wizard-hint" id="hint">Selecione uma opção para avançar</span>
@@ -223,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Dino","Yuri Kalashinikov","Jonhy","Carinha da Planta (esquecemos o nome)"
     ]},
     { key:"new", label:"Categoria New", candidates:[
-      "Trambiqueiro","Francês","Velho","Valdomiro"
+      "Trambiqueiro","Francês","Velho","Valdomiro","Pablo"
     ]},
     { key:"npc", label:"Categoria NPC", candidates:[
       "César (RPG do Dino)","Gael (RPG do Dino)","Insexto (Hexatombe)",
@@ -330,7 +324,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderStep(){
     const step = STEPS[currentIndex];
     const isLast = currentIndex === STEPS.length - 1;
-
     stepLabel.textContent = `Categoria ${currentIndex+1} de ${STEPS.length}`;
     updateProgress();
 
@@ -363,7 +356,6 @@ document.addEventListener("DOMContentLoaded", () => {
         g.innerHTML = `<div class="subgroup-title">${group.label}</div>`;
         const list = document.createElement("div");
         list.className = "candidates";
-
         const savedKey = step.id+"::"+group.key;
         const saved = local[savedKey];
 
@@ -380,7 +372,6 @@ document.addEventListener("DOMContentLoaded", () => {
         g.appendChild(list);
         groupsWrap.appendChild(g);
       });
-
       card.appendChild(groupsWrap);
     } else {
       const list = document.createElement("div");
@@ -395,13 +386,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         list.appendChild(label);
       });
-
       card.appendChild(list);
     }
 
     slide.appendChild(card);
     stage.appendChild(slide);
-
     prevBtn.disabled = currentIndex === 0;
     nextBtn.textContent = isLast ? "Finalizar 🏆" : "Próxima →";
     updateHint();

@@ -606,4 +606,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
           sorted.forEach(([name,n])=>{
             const pct = total ? Math.round((n/total)*100) : 0;
-            const
+            const row = document.createElement("div");
+            row.className = "result-row" + (name===winner && n>0 ? " winner" : "");
+            row.innerHTML = `<span class="name">${name}</span>
+              <span class="bar"><span style="width:${(n/max)*100}%"></span></span>
+              <span class="count">${n} · ${pct}%</span>`;
+            box.appendChild(row);
+          });
+        });
+        resultsEl.appendChild(box);
+      } else {
+        const cc = counts[step.id];
+        const total = Object.values(cc).reduce((a,b)=>a+b,0);
+        const sorted = Object.entries(cc).sort((a,b)=>b[1]-a[1]);
+        const max = Math.max(1, ...sorted.map(([,n])=>n));
+        const winner = sorted[0] && sorted[0][1]>0 ? sorted[0][0] : null;
+
+        const box = document.createElement("div");
+        box.className = "result-cat";
+        box.innerHTML = `<h3>${step.name} <span class="muted">(${total} votos)</span></h3>`;
+        sorted.forEach(([name,n])=>{
+          const pct = total ? Math.round((n/total)*100) : 0;
+          const row = document.createElement("div");
+          row.className = "result-row" + (name===winner && n>0 ? " winner" : "");
+          row.innerHTML = `<span class="name">${name}</span>
+            <span class="bar"><span style="width:${(n/max)*100}%"></span></span>
+            <span class="count">${n} · ${pct}%</span>`;
+          box.appendChild(row);
+        });
+        resultsEl.appendChild(box);
+      }
+    });
+  }
+
+  renderStep();
+});
+</script>
+</body>
+</html>
